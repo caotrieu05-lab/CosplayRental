@@ -1,5 +1,6 @@
 package com.example.CosplayRental.controller;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,7 +13,7 @@ import com.example.CosplayRental.service.RegisterService;
 import jakarta.validation.Valid;
 
 
-
+@Controller 
 public class RegistrationController {
 
     private final RegisterService registerService;
@@ -22,16 +23,21 @@ public class RegistrationController {
     }
 
     // hien thi trang dang ky
-    @GetMapping ("/register")
-    public String showRegisterForm (Model model){
-        model.addAttribute("registrationDTO", new RegistrationDTO());
+    @GetMapping("/register")
+    public String showRegisterForm(Model model) {
+
+        model.addAttribute(
+                "registrationDTO",
+                new RegistrationDTO()
+        );
+
         return "register";
     }
 
     // xu ly du lieu nguoi dung nhap
     @PostMapping("/register")
     public String register(
-            @Valid @ModelAttribute("registerDTO") RegistrationDTO registerDTO, 
+            @Valid @ModelAttribute("registrationDTO") RegistrationDTO registerDTO, 
             BindingResult bindingResult,
             Model model) {
 

@@ -13,7 +13,7 @@
         <div>
             <label>Username:</label>
             <input type="text" th:field="*{username}" required>
-            <span th:if="${#fields.hasError('username')}"
+            <span th:if="${#fields.hasErrors('username')}"
                 th:errors="*{username}"></span>
         </div>
 
@@ -22,7 +22,7 @@
         <div>
             <label>Password:</label>
             <input type="password" th:field="*{password}" required>
-            <span th:if="${#fields.hasError('password')}"
+            <span th:if="${#fields.hasErrors('password')}"
                 th:errors="*{password}"></span>
         </div>
 
@@ -31,7 +31,7 @@
         <div>
             <label>Confirm Password:</label>
             <input type="password" th:field="*{confirmPassword}" required>
-            <span th:if="${#fields.hasError('confirmPassword')}"
+            <span th:if="${#fields.hasErrors('confirmPassword')}"
                 th:errors="*{confirmPassword}"></span>
         </div>
 
@@ -40,7 +40,7 @@
         <div>
             <label>Full Name:</label>
             <input type="text" th:field="*{fullName}" required>
-            <span th:if="${#fields.hasError('fullName')}"
+            <span th:if="${#fields.hasErrors('fullName')}"
                 th:errors= "*{fullName}"></span>
         </div>
 
@@ -49,7 +49,7 @@
         <div>
             <label>Email:</label>
                 <input type="email" th:field="*{email}" required>
-            <span th:if="${#fields.hasError('email')}"
+            <span th:if="${#fields.hasErrors('email')}"
                 th:errors="*{email}"></span>
         </div>
 
