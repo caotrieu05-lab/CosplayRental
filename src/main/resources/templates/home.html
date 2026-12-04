@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosplay Rental</title>
+</head>
+<body>
+    <h1 th:text="${systemName}"></h1>
+
+    <p>
+        Manager:
+        <span th:text="${manager}"></span>
+    </p>
+
+    <p>
+        Total Costumes:
+        <span th:text="${totalCostumes}"></span>
+    </p>
+
+    <h2>Search Costume</h2>
+    <form action="/search" method="get">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Enter costume name">
+
+        <button type="submit">Search</button>
+
+    </form>
+    
+    <h3>
+        Search result:
+        <span th:text="${searchKeyword}"></span>
+    </h3>
+
+    <p>
+        <a th:href="@{/register}">Create Account</a>
+    </p>
+</body>
+</html>
