@@ -31,7 +31,10 @@ public class LoginService {
             return "ACCOUNT_DISABLED";
         }
 
-        boolean isPasswordCorrect = passwordEncoder.matches("loginDTO.getPassword()", account.getPassword());
+        boolean isPasswordCorrect = passwordEncoder.matches(
+        loginDTO.getPassword(),
+        account.getPassword()
+        );
             if (!isPasswordCorrect) {
                 return "INVALID_CREDENTIALS";
             }

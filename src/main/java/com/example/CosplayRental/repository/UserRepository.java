@@ -2,6 +2,9 @@ package com.example.CosplayRental.repository;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import java.util.List;
+import java.util.Optional;
+import com.example.CosplayRental.model.UserAccount;
 
 @Repository 
 public class UserRepository {
@@ -45,5 +48,29 @@ public class UserRepository {
                 VALUES (?, ?, ?, ?)
                 """;
         return jdbcTemplate.update(sql, username, encodedpassowrd, fullName, email);
+    }
+
+    public Optional<UserAccount> findByUsername (String username){
+        String sql = """
+        SELECT userId, username, password, fullName, email, role, status
+        FROM Users
+        WHERE username = ?
+        """;
+
+    List<UserAccount> accounts = jdbcTemplate.query(
+        sql,
+        (rs, rowNum) -> new UserAccount(
+            rs.getInt("userId"),
+            rs.getString("username"),
+            rs.getString("password"),
+            rs.getNString("fullName"),
+            rs.getString("email"),
+            rs.getString("role"),
+            rs.getBoolean("status")
+        ),
+        username
+    );
+
+    return accounts.stream().findFirst();
     }
 }

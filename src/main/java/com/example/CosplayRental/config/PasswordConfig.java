@@ -1,5 +1,4 @@
-
-package com.example.CosplayRental.PasswordConfig;
+package com.example.CosplayRental.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,3 +13,4 @@ public class PasswordConfig {
         return new BCryptPasswordEncoder();
     }
 }
+
