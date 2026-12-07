@@ -9,7 +9,7 @@
     <h1>Login to Cosplay Rental</h1>
     <p th:if="${message}" th:text="${message}"></p>
 
-    <form th:action="@{/login}" method="post" th:object="${LoginDTO}">
+    <form th:action="@{/login}" method="post" th:object="${loginDTO}">
         <div>
             <label>Username:</label>
             <input type="text" th:field="*{username}" required>
@@ -21,7 +21,7 @@
         <div>
             <label>Password:</label>
             <input type="password" th:field="*{password}" required>
-            <span th:if="${#fields.hasErrors('password)}" th:errors="*{password}"></span>
+            <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
         </div>
 
         <br>
@@ -33,6 +33,6 @@
         <a th:href="@{/register}">Create Account</a>
     </p>
 
-    <a th:href="{/home}">Back to Home</a>
+    <a th:href="@{/}">Back to Home</a>
 </body>
 </html>

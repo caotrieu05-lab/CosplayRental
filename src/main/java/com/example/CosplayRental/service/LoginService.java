@@ -19,27 +19,28 @@ public class LoginService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public String login(LoginDTO loginDTO){
+    public Optional<UserAccount> login (LoginDTO loginDTO){
+
         Optional<UserAccount> result = userRepository.findByUsername(loginDTO.getUsername());
+
         if (result.isEmpty()) {
-            return "INVALID_CREDENTIALS";
+            return Optional.empty();
         }
 
         UserAccount account = result.get();
 
-        if (account.isStatus()) {
-            return "ACCOUNT_DISABLED";
+        // ktra tai khoan bi khoa k
+        if (!account.isStatus()) {
+            return Optional.empty();
+        }
+        // check password user nhap vs trong database
+        boolean isPasswordCorrect = passwordEncoder.matches(loginDTO.getPassword(), account.getPassword());
+
+        if (!isPasswordCorrect) {
+            return Optional.empty();
         }
 
-        boolean isPasswordCorrect = passwordEncoder.matches(
-        loginDTO.getPassword(),
-        account.getPassword()
-        );
-            if (!isPasswordCorrect) {
-                return "INVALID_CREDENTIALS";
-            }
-        
-        return "SUCCESS";
+        return Optional.of(account);
     }
     
 }
