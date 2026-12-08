@@ -1,18 +1,43 @@
 package com.example.CosplayRental.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.GenerationType;
+
+@Entity 
+@Table (name = "Users")
 public class UserAccount {
-    private int userId;
+
+    @Id 
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @Column (name = "userId")
+    private Integer userId;
+
+    @Column (name = "username", nullable = false, unique = true)
     private String username;
+
+    @Column (name = "password", nullable = false)
     private String password;
+
+    @Column (name = "fullName")
     private String fullName;
+
+    @Column (name = "email", nullable = false, unique = true)
     private String email;
+
+    @Column (name = "role")
     private String role;
+
+    @Column (name = "status")
     private boolean status;
 
     public UserAccount() {
     }
 
-    public UserAccount(int userId, String username, String password, String fullName, String email, String role,
+    public UserAccount(Integer userId, String username, String password, String fullName, String email, String role,
             boolean status) {
         this.userId = userId;
         this.username = username;
@@ -23,11 +48,11 @@ public class UserAccount {
         this.status = status;
     }
 
-    public int getUserId() {
+    public Integer getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(Integer userId) {
         this.userId = userId;
     }
 
@@ -78,4 +103,7 @@ public class UserAccount {
     public void setStatus(boolean status) {
         this.status = status;
     }
+
+    
+   
 }

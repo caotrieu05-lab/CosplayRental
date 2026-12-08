@@ -2,8 +2,11 @@ package com.example.CosplayRental.service;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import com.example.CosplayRental.dto.RegistrationDTO;
+import com.example.CosplayRental.model.UserAccount;
 import com.example.CosplayRental.repository.UserRepository;
+
 
 @Service 
 public class RegisterService {
@@ -11,38 +14,46 @@ public class RegisterService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+    
+
     public RegisterService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    // xu ly dang ky tai khoan
-    // ktra mat khau co giong nhau k, user va email da ton tai ch
-    public String register(RegistrationDTO registerDTO) {
+    public String register(RegistrationDTO registerDTO){
 
-        if (!registerDTO.getPassword()
-                .equals(registerDTO.getConfirmPassword())) {
-
+        // ktra mat khau voi xac minh mk
+        if (!registerDTO.getPassword().equals(registerDTO.getConfirmPassword())) {
             return "PASSWORD_MISMATCH";
         }
-
-        if (userRepository.existsByUsername(
-                registerDTO.getUsername())) {
+        // check username ton tai
+        if (userRepository.existsByUsername(registerDTO.getUsername())) {
             return "USERNAME_EXISTS";
         }
+        // check dung form email
+        if (userRepository.existsByEmail(
+                registerDTO.getEmail())) {
 
-        if (userRepository.existsByEmail(registerDTO.getEmail())) {
             return "EMAIL_EXISTS";
         }
-
+        // ma hoa password
         String encodedPassword = passwordEncoder.encode(registerDTO.getPassword());
 
-        int results = userRepository.saveUser(registerDTO.getUsername(), encodedPassword, registerDTO.getFullName(), registerDTO.getEmail());
+        // create account
+        UserAccount user = new UserAccount();
+        user.setUsername(registerDTO.getUsername());
+        user.setPassword(encodedPassword);
+        user.setFullName(registerDTO.getFullName());
+        user.setEmail(registerDTO.getEmail());
+        user.setRole("CUSTOMER");
+        user.setStatus(true);
 
-        if (results > 0) {
-            return "SUCCESS";
-        }
+        // save in database
+        userRepository.save(user);
 
-        return "FAILIED";
+        return "SUCCESS";
+        
     }
+    
 }
